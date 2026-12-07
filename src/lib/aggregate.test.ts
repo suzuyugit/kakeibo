@@ -34,7 +34,8 @@ describe('集計', () => {
   });
 
   it('日ごとと期間の合計', () => {
-    expect(totalsByDay(rows).get('2026-12-01')).toEqual({ expense: 4200, income: 0 });
+    expect(totalsByDay(rows).get('2026-12-01')).toEqual({ expense: 4200, income: 0, fixedExpense: 0, fixedIncome: 0 });
+    expect(totalsByDay(rows).get('2026-11-25')).toEqual({ expense: 680, income: 50000, fixedExpense: 0, fixedIncome: 50000 });
     expect(totalsIn(rows, { start: '2026-11-01', end: '2026-11-30' })).toEqual({ income: 50000, expense: 680, balance: 49320 });
   });
 

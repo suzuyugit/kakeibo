@@ -3790,3 +3790,70 @@ button.card.trip-card {
 .budget-sum {
   font-size: 18px;
 }
+
+/* カレンダー：固定の収入・支出は、色をぬった札（ふだんの分は文字だけ） */
+.cal-fixed {
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  padding: 0 3px;
+  border-radius: 4px;
+  color: #fff !important;
+  letter-spacing: -0.02em;
+}
+
+.cal-fixed.plus {
+  background: var(--plus);
+}
+
+.cal-fixed.minus {
+  background: var(--minus);
+}
+
+@media (prefers-color-scheme: dark) {
+  .cal-fixed {
+    color: #111 !important;
+  }
+}
+
+.cal-cell {
+  min-height: 60px;
+}
+
+.cal-legend {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.cal-legend .cal-fixed {
+  font-size: 11px;
+  margin-right: 2px;
+}
+
+.fixed-part {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.expense-amount.fixed-amount {
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 6px;
+  align-self: center;
+}
+
+.expense-amount.fixed-amount.plus {
+  background: var(--plus);
+}
+
+.expense-amount.fixed-amount.minus {
+  background: var(--minus);
+}
+
+@media (prefers-color-scheme: dark) {
+  .expense-amount.fixed-amount {
+    color: #111;
+  }
+}

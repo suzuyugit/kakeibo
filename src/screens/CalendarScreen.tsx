@@ -43,6 +43,7 @@ export function CalendarScreen({ selected, onSelect, onEdit, onAdd }: Props) {
   const calRows = [...rows, ...scheduledRows(recurrings, entries, categories, period.start, period.end, today)];
   const byDay = totalsByDay(calRows);
   const month = totalsIn(calRows, period); // 固定の予定も含める（マスの額と合わせる）
+  const monthFixed = totalsIn(calRows.filter((r) => r.fixed), period);
   const lead = parseYmd(period.start).getDay();
   const cells: (string | null)[] = [...Array(lead).fill(null), ...days];
   while (cells.length % 7) cells.push(null);
@@ -80,10 +81,12 @@ export function CalendarScreen({ selected, onSelect, onEdit, onAdd }: Props) {
           <div>
             <span className="muted small">収入</span>
             <b className="plus">+{yen(month.income)}</b>
+            {monthFixed.income > 0 && <span className="fixed-part plus">うち固定 {yen(monthFixed.income)}</span>}
           </div>
           <div>
             <span className="muted small">支出</span>
             <b className="minus">−{yen(month.expense)}</b>
+            {monthFixed.expense > 0 && <span className="fixed-part minus">うち固定 {yen(monthFixed.expense)}</span>}
           </div>
           <div>
             <span className="muted small">合計</span>
@@ -122,11 +125,23 @@ export function CalendarScreen({ selected, onSelect, onEdit, onAdd }: Props) {
                 aria-label={`${formatMd(d)} 収入 ${yen(t?.income ?? 0)} 支出 ${yen(t?.expense ?? 0)}`}
               >
                 <span className="cal-day">{label}</span>
-                {t && t.income > 0 && <span className="cal-amount plus">+{compactYen(t.income)}</span>}
-                {t && t.expense > 0 && <span className="cal-amount minus">−{compactYen(t.expense)}</span>}
+                {t && t.income - t.fixedIncome > 0 && <span className="cal-amount plus">+{compactYen(t.income - t.fixedIncome)}</span>}
+                {t && t.expense - t.fixedExpense > 0 && <span className="cal-amount minus">−{compactYen(t.expense - t.fixedExpense)}</span>}
+                {t && t.fixedIncome > 0 && <span className="cal-fixed plus">+{compactYen(t.fixedIncome)}</span>}
+                {t && t.fixedExpense > 0 && <span className="cal-fixed minus">−{compactYen(t.fixedExpense)}</span>}
               </button>
             );
           })}
+        </div>
+        <div className="cal-legend muted small">
+          <span>
+            <span className="plus">+</span>
+            <span className="minus">−</span> ふだんの収入・支出
+          </span>
+          <span>
+            <span className="cal-fixed plus">+</span>
+            <span className="cal-fixed minus">−</span> 固定の収入・支出
+          </span>
         </div>
       </section>
 

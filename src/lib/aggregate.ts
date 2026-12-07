@@ -56,11 +56,18 @@ export function toRows(entries: Entry[], tripEntries: LedgerEntry[], trips: Ledg
 }
 
 /** 日ごとの合計 */
-export function totalsByDay(rows: Row[]): Map<string, { expense: number; income: number }> {
-  const m = new Map<string, { expense: number; income: number }>();
+export type DayTotal = { expense: number; income: number; fixedExpense: number; fixedIncome: number };
+
+/** 日ごとの合計。expense / income は全部、fixedExpense / fixedIncome はそのうち固定（予定も含む）の分 */
+export function totalsByDay(rows: Row[]): Map<string, DayTotal> {
+  const m = new Map<string, DayTotal>();
   for (const r of rows) {
-    const t = m.get(r.date) ?? { expense: 0, income: 0 };
+    const t = m.get(r.date) ?? { expense: 0, income: 0, fixedExpense: 0, fixedIncome: 0 };
     t[r.type] += r.amount;
+    if (r.fixed) {
+      if (r.type === 'income') t.fixedIncome += r.amount;
+      else t.fixedExpense += r.amount;
+    }
     m.set(r.date, t);
   }
   return m;

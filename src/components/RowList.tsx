@@ -41,7 +41,7 @@ export function RowList({ rows, onEdit, showDate, signColors }: Props) {
               )}
             </span>
             {signColors ? (
-              <span className={`expense-amount ${r.type === 'income' ? 'plus' : 'minus'}`}>
+              <span className={`expense-amount ${r.type === 'income' ? 'plus' : 'minus'} ${r.fixed ? 'fixed-amount' : ''}`}>
                 {r.type === 'income' ? '+' : '−'}
                 {yen(r.amount)}
               </span>
